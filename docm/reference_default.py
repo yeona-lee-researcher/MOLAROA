@@ -139,10 +139,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", help="Folder with original DOC-M inputs and the private engine")
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "results" / "docm")
+    parser.add_argument("--reference", type=Path, help="Folder containing r_parameters.npz and r_default.csv")
     parser.add_argument("--rscript", help="Optionally regenerate the reference in R before comparing")
     args = parser.parse_args()
     workspace = locate_workspace(args.workspace)
     args.output.mkdir(parents=True, exist_ok=True)
     if args.rscript:
         generate_fixture(args.rscript, workspace, args.output)
-    print(json.dumps(paired_replay(workspace, args.output), indent=2))
+    reference = args.output
+    if not args.rscript:
+        if args.reference is not None:
+            reference = args.reference
+        elif not (reference / "r_parameters.npz").exists():
+            reference = Path(__file__).resolve().parents[1] / "results" / "docm"
+    print(json.dumps(paired_replay(workspace, args.output, fixture=reference), indent=2))
