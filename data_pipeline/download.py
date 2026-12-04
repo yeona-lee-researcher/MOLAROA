@@ -48,10 +48,11 @@ def download_one(entry, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", required=True, type=Path, help="Local private directory for XPT files")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST, help="Source file and checksum CSV")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     args.raw.mkdir(parents=True, exist_ok=True)
-    with MANIFEST.open(encoding="utf-8", newline="") as source:
+    with args.manifest.open(encoding="utf-8", newline="") as source:
         files = list(csv.DictReader(source))
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for name in pool.map(lambda row: download_one(row, args.raw), files):

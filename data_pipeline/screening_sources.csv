@@ -1,0 +1,13 @@
+file,url,codebook,bytes,sha256
+OHQ_F,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/OHQ_F.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/OHQ_F.htm,374800,a1bfb0fe67985305013e7dcc7340160929b213b1afcc4851aecb090a0137e9fc
+OHQ_G,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/OHQ_G.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/OHQ_G.htm,2477520,db7ebf306e5d93b31e79fe45a86743b4c254657a841c038373bc706da3651faf
+OHQ_H,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/OHQ_H.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/OHQ_H.htm,4228960,1cdec4ac5c1e2012f00ad0a377947ab1e34a9daafe1408a9469b0967b4686bf5
+OHQ_I,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/OHQ_I.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/OHQ_I.htm,3377280,5346df401c5b2ee8ff2d0d9f3345eb95d85e141fd6a9ede26734221a19fd2755
+P_OHQ,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_OHQ.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_OHQ.htm,4681920,1a800f4c796879a1e15bc1fb8ebdccf0f5eec000baf0398a458c78a7da7d40c5
+OHQ_L,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/OHQ_L.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/OHQ_L.htm,342480,c9f633d4ed6d481d8edd4789a55a0a98d0b4886072d6d693c2e166ca6f2febc6
+SMQ_F,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/SMQ_F.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/SMQ_F.htm,2580560,ee85c82ea55046eb7bf491088b5bb9efecbea8aaf66ae8c89123bad23a5f1901
+SMQ_G,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SMQ_G.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SMQ_G.htm,1946960,69f2375f036a815082b1e97110e79c505b91e0985c61696f8eaacf94828115dc
+SMQ_H,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/SMQ_H.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/SMQ_H.htm,2170000,86d74bb8842ce6d60350944417cbd3e9ee39dd5a9fa1bda33426f276b673861f
+SMQ_I,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/SMQ_I.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/SMQ_I.htm,2681040,529ce1c407e99dce937ca75d14c8c630e0c9c30a4a9a851760cd2884bbb28fe0
+P_SMQ,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_SMQ.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_SMQ.htm,1428560,29b7f6c59ab570c042c866312f0eb4329009e85fadbda6f9427a8bf31ecb3a3f
+SMQ_L,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm,651120,abbefebfa5585b1e19c079fa14be20c113a4649318070197214b258d05b93c50

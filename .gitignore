@@ -9,3 +9,5 @@ runs/
 results/
 *.xpt
 *.pt
+.venv-gpu/
+*.cbm

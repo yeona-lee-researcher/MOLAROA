@@ -1,0 +1,8 @@
+[
+  {"name":"intake_context","recipe":"intake","arm":"catboost","question":"Does an intake-only screen retain signal when examination and diet are unavailable?"},
+  {"name":"structural_smoking","recipe":"smoking","arm":"catboost","question":"Does explicit zero imputation for skipped quantity among people below the 100-cigarette lifetime screen help?"},
+  {"name":"food_composition","recipe":"composition","arm":"catboost","question":"Does scaling reported group grams into within-day proportions help a tree?"},
+  {"name":"group_set","recipe":"set","arm":"deepsets","question":"Can a permutation-invariant encoder of nine food groups add value beyond the screening fields?"},
+  {"name":"group_set_control","recipe":"set","arm":"context_mlp","question":"How does the same context network perform with the entire food branch removed?"},
+  {"name":"composition_attention","recipe":"composition","arm":"attention","question":"Do feature tokens interact more stably when food is expressed as within-day proportions?"}
+]

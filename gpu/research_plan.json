@@ -1,0 +1,6 @@
+{
+  "goal_auc": 0.82,
+  "seeds": [771, 772, 773],
+  "primary_task": "severe_periodontitis_65plus",
+  "historical_selection": false
+}

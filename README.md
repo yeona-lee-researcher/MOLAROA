@@ -26,3 +26,20 @@ CMS provides separate [MCBS survey and cost documentation](https://www.cms.gov/d
 The [cohort preparation audit](docm/raw_preparation.py) and [matched-R replay](docm/reference_default.py) use inputs supplied through the private workspace. The [BMI scenario](docm/updated_bmi.py) separates an age-band change from a change in annual percentage slopes. To rerun legacy oral multiple imputation, [trace the structural mask](legacy/run_imputation.py), [run deterministic chains](legacy/run_full_imputation.py), and [check the pooled summaries](legacy/check_imputation_tables.py). Study outputs and participant tables are distributed within the lab.
 
 [Transport analysis](model/transport.py) freezes the same age-by-income rate table before applying it to a later NHANES exam and to the 2023 MCBS Survey PUF. The MCBS target is a self-reported aggregate margin. Follow the script's help for official source inputs and local results.
+
+## Local GPU research in VS Code
+
+Use 64-bit Python 3.12 and an NVIDIA driver. From a local copy, build the input tables before starting the experiment worker. The official manifests identify each release and SHA-256. The data-first search uses only development respondents for candidate selection.
+
+```powershell
+.\07_SETUP_GPU.cmd --no-pause
+$p = ".\.venv-gpu\Scripts\python.exe"
+& $p -m data_pipeline.download --raw private/raw
+& $p -m data_pipeline.download --raw private/raw --manifest data_pipeline/screening_sources.csv
+& $p -m data_pipeline.build_cohort --raw private/raw --output data/nhanes65_model.csv --reports runs/data_checks
+& $p -m data_pipeline.enrich_screening --raw private/raw --output data/screening65.csv
+& $p -m data_pipeline.food_profile --raw private/raw --output data/food65.csv
+.\10_CONTINUE_RESEARCH.cmd --no-pause
+```
+
+The local worker compares pre-examination data blocks, tests field-token attention as an independent predictor and as a cross-fitted correction to XGBoost, and estimates a separate contribution of food-group data using Deep Sets. Each finished task is reusable. [Local run protocol](gpu/README.md).
