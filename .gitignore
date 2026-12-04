@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+private/
+data/
+raw/
+cms_raw/
+runs/
+results/
+*.xpt
+*.pt
