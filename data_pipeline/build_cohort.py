@@ -42,10 +42,10 @@ def person_table(raw, year, component):
     return clean_sas_zeros(frame).set_index("SEQN")
 
 
-def demographic_features(raw, year):
+def demographic_features(raw, year, minimum_age=65):
     people = person_table(raw, year, "DEMO")
     mec_weight = "WTMECPRP" if year == 2017 else "WTMEC2YR"
-    eligible = (people.RIDAGEYR >= 65) & (people.RIDSTATR == 2) & (people[mec_weight] > 0)
+    eligible = (people.RIDAGEYR >= minimum_age) & (people.RIDSTATR == 2) & (people[mec_weight] > 0)
     adults = people.loc[eligible]
     features = pd.DataFrame(index=adults.index)
     features["year"] = year
@@ -152,8 +152,8 @@ def tooth_count_label(raw, year):
     return retained.rename("retained")
 
 
-def build_cycle(raw, year):
-    participants = demographic_features(raw, year)
+def build_cycle(raw, year, minimum_age=65):
+    participants = demographic_features(raw, year, minimum_age)
     for predictors in (survey_features(raw, year), diet_features(raw, year, participants.index),
                        exam_features(raw, year)):
         participants = participants.join(predictors, how="left", validate="one_to_one")
