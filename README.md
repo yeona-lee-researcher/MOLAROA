@@ -43,3 +43,7 @@ $p = ".\.venv-gpu\Scripts\python.exe"
 ```
 
 The local worker compares pre-examination data blocks, tests field-token attention as an independent predictor and as a cross-fitted correction to XGBoost, and estimates a separate contribution of food-group data using Deep Sets. Each finished task is reusable. [Local run protocol](gpu/README.md).
+
+## Neural component study
+
+The neural runner compares a single MLP, an eight-member TabM-mini and full TabM, field-token attention and boosted trees using fixed development PSUs. The numeric representation and training population are crossed separately. The Windows run writes an optimizer/weight/RNG checkpoint after every epoch. Launch 13_RUN_NEURAL.cmd from the configured private workspace. The additional historical training table for the strict cohort and the historical replay material require private lab access. The local runnable kit includes these inputs.
