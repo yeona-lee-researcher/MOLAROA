@@ -16,19 +16,20 @@ from run_periodontal import load_private_engine
 
 def absent_tooth_mask(people, directory):
     """Only mark confirmed absent positions (dentition code 4) without an observed CAL/PD."""
-    files = sorted(directory.rglob("OHXDEN_*.xpt")) + sorted(directory.rglob("OHXDEN_*.XPT"))
-    if not files:
-        raise FileNotFoundError("Supply the directory with the study cycles' OHXDEN XPTs.")
-    # The same release can have more than one local copy. Keep one copy per file name.
-    files = {f.name.lower(): f for f in files}.values()
     frames = []
-    for file in files:
-        if file.stem.upper() not in {"OHXDEN_F", "OHXDEN_G", "OHXDEN_H"}:
-            continue
-        frame = pd.read_sas(file, format="xport")
+    for cycle in ["F", "G", "H"]:
+        stem = f"OHXDEN_{cycle}"
+        options = sorted(file for file in directory.rglob("*") if file.is_file()
+                         and file.stem.upper() == stem and file.suffix.lower() in {".csv", ".xpt"})
+        if not options:
+            raise FileNotFoundError(f"Expected a {stem}.csv or {stem}.xpt in {directory}.")
+        # Prefer the compact teaching extract if an original XPT is present as well.
+        file = min(options, key=lambda name: name.suffix.lower() != ".csv")
+        if file.suffix.lower() == ".csv":
+            frame = pd.read_csv(file)
+        else:
+            frame = pd.read_sas(file, format="xport")
         frames.append(frame.filter(regex=r"^SEQN$|^OHX[0-9]{2}TC$"))
-    if not frames:
-        raise ValueError("Expected OHXDEN_F, G, H corresponding to the legacy cohort.")
     teeth = pd.concat(frames).set_index("SEQN", verify_integrity=True)
     state = teeth.reindex(people.SEQN).set_axis(people.index)
     columns = [c for c in people if re.fullmatch(r"tooth_[0-9]{2}_(ICAL|PD)", c)]
@@ -55,9 +56,9 @@ def run(source, tooth_directory, private_output, aggregate_output, mode):
         summary.append(dict(method=method,participants=len(people),draws=count,sweeps=sweeps,
                             absent_measurements=int(mask.sum().sum()),observed_conflicts=conflicts))
     pd.DataFrame(summary).to_csv(aggregate_output/"imputation_run.csv",index=False)
-    for name in ["age_trend_per_imputation.csv","age_trend_pooled_by_method.csv","method_difference.csv"]:
-        for file in private_output.rglob(name):
-            shutil.copy2(file,aggregate_output/file.name)
+    for file in (private_output / "validation").iterdir():
+        if file.name.startswith(("age_group_", "sex_")) and file.suffix in {".csv", ".png"}:
+            shutil.copy2(file, aggregate_output / ("new_imputation_" + file.name))
     return result
 
 

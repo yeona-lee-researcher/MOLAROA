@@ -22,3 +22,7 @@ python -m model.train --data private/cohort.csv --output runs/shared --device au
 The two checkpoints test different outcomes at different calendar times. The model estimates oral status at examination. Prospective disease, treatment benefits and policy effects require appropriate follow-up and intervention evidence.
 
 CMS provides separate [MCBS survey and cost documentation](https://www.cms.gov/data-research/research/medicare-current-beneficiary-survey/data-documentation-codebooks). The CDC maintains the [NHANES catalogs](https://wwwn.cdc.gov/nchs/nhanes/default.aspx).
+
+The [cohort preparation audit](docm/raw_preparation.py) and [matched-R replay](docm/reference_default.py) use inputs supplied through the private workspace. The [BMI scenario](docm/updated_bmi.py) separates an age-band change from a change in annual percentage slopes. To rerun legacy oral multiple imputation, [trace the structural mask](legacy/run_imputation.py), [run deterministic chains](legacy/run_full_imputation.py), and [check the pooled summaries](legacy/check_imputation_tables.py). Study outputs and participant tables are distributed within the lab.
+
+[Transport analysis](model/transport.py) freezes the same age-by-income rate table before applying it to a later NHANES exam and to the 2023 MCBS Survey PUF. The MCBS target is a self-reported aggregate margin. Follow the script's help for official source inputs and local results.

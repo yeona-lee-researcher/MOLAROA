@@ -15,7 +15,7 @@ class RSampler:
         self.generator = np.random.RandomState()
         self.generator.set_state(('MT19937', np.array(seeds[1:], dtype=np.uint32), 624, 0, 0))
 
-    def sample(self, values, size):
+    def sample(self, values, size, replace=False):
         remaining = list(values)
         chosen = []
         for _ in range(size):
@@ -29,8 +29,9 @@ class RSampler:
                 if index < len(remaining):
                     break
             chosen.append(remaining[index])
-            remaining[index] = remaining[-1]
-            remaining.pop()
+            if not replace:
+                remaining[index] = remaining[-1]
+                remaining.pop()
         return np.array(chosen)
 
 

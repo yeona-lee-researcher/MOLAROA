@@ -1,6 +1,7 @@
 """Run either of the two published study scripts with the lab's native Python implementation."""
 import argparse
 import json
+import inspect
 import sys
 from pathlib import Path
 
@@ -11,7 +12,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from r_folds import caret_binary_folds, glmnet_folds
+from r_folds import RSampler, caret_binary_folds, glmnet_folds
 
 
 def load_private_engine(repo):
@@ -35,6 +36,31 @@ def show_performance(frame, score, name, output, mode):
         plot_calibration_zoom(calibration, x_max=0.4, y_max=0.4, output=output / f'calibration_{name}.png')
         plt.close('all')
     return graph['auc']
+
+
+def original_apparent_interval(frame, outcome, score, weight, psu, strata):
+    """Recreate the apparent model's original R PSU draws and normal 95% interval."""
+    from decision_garden.metrics import weighted_auc
+    data = frame.reset_index(drop=True)
+    groups = []
+    for _, stratum in data.groupby(strata, sort=True):
+        groups.append([block.index.to_numpy() for _,block in stratum.groupby(psu,sort=False)])
+    labels = data[outcome].to_numpy()
+    scores = data[score].to_numpy()
+    weights = data[weight].to_numpy()
+    rng = RSampler(2026)
+    samples = []
+    for _ in range(400):
+        parts = []
+        for blocks in groups:
+            choices = rng.sample(range(len(blocks)),len(blocks),replace=True)
+            parts.extend(blocks[i] for i in choices)
+        ids = np.concatenate(parts)
+        samples.append(weighted_auc(labels[ids],scores[ids],weights[ids]))
+    point = weighted_auc(labels,scores,weights)
+    half_width = 1.96 * np.std(samples,ddof=1)
+    return dict(weighted_auc=point,lower=point-half_width,upper=point+half_width,
+                replicates=len(samples),seed=2026)
 
 
 def run(input_path, output, mode, groups, roc_mode):
@@ -63,11 +89,20 @@ def run(input_path, output, mode, groups, roc_mode):
                                convergence_notes=refit.cv.warnings)
             (output / 'lasso_selection.json').write_text(json.dumps(diagnostics, indent=2), encoding='utf-8')
             frame, score, design = refit.refit_frame, 'pred_prob', 'apparent survey refit'
+            original_interval = original_apparent_interval(frame,prepared.outcome,score,prepared.weight,
+                                                          prepared.psu,prepared.strata)
+            pd.DataFrame([original_interval]).to_csv(output / "apparent_r_seed_interval.csv",index=False)
         else:
             outer = caret_binary_folds(eligible[prepared.outcome])
             internal = [glmnet_folds(int((outer != k).sum()), seed=43+k) for k in range(5)]
-            options = dict(fold_ids=outer, inner_fold_ids=internal, screening_fold_ids=glmnet_folds(len(eligible)), B_auc=0,
+            options = dict(fold_ids=outer, inner_fold_ids=internal, B_auc=0,
                            n_lambdas=18 if quick else 100, n_jobs=1)
+            # Stock private checkouts predate the explicit global-screen fold argument.
+            # The teaching ZIP adds it so R and Python use the same screening participants.
+            if name == 'legacy_lasso' and 'screening_fold_ids' in inspect.signature(run_model_comparison).parameters:
+                options['screening_fold_ids'] = glmnet_folds(len(eligible))
+            elif name == 'legacy_lasso':
+                print("Using the original checkout RNG for global screening.",flush=True)
             if quick and name == 'rf':
                 options.update(n_trees=100, rf_grid=[
                     {'mtry':5,'splitrule':'gini','min_node_size':10},

@@ -71,8 +71,8 @@ def pack_fixture(exchange, output):
     shutil.copyfile(exchange / "r_default.csv", output / "r_default.csv")
 
 
-def paired_replay(workspace, output, *, fixture=None):
-    """Recalculate the original 168 population estimates and limits, then check them."""
+def paired_inputs(workspace, fixtures):
+    """Load historical parameters and common uniforms independently of outcomes."""
     sys.path.insert(0, str(workspace / "python"))
     from decision_garden.docm import DocmConfig, run_model
     from decision_garden.docm.inputs import DEMOS
@@ -82,7 +82,6 @@ def paired_replay(workspace, output, *, fixture=None):
     source = workspace / "DOC-M-Model-Development-and-Validation"
     inputs = historical_inputs(source)
     config = DocmConfig(seed=1234, n_sim=10, n_cycle=5, n_loop=1)
-    fixtures = fixture or output
     with np.load(fixtures / "r_parameters.npz") as values:
         mortality = {}
         used = {"trends", "hce", "hrqol", "rng_state"}
@@ -95,8 +94,22 @@ def paired_replay(workspace, output, *, fixture=None):
                                values["hrqol"].T, events)
         shape = (config.n_sim, config.n_cycle, len(inputs.participants))
         uniforms = r_uniforms(values["rng_state"], shape)
+    return inputs, config, draws, uniforms
+
+
+def run_paired(inputs, config, draws, uniforms):
+    """Run native equations with the original R ordering of transition intervals."""
+    from decision_garden.docm import run_model, simulation
     with patch.object(simulation, "sample_states", sample_in_r_order):
-        result = run_model(config, inputs, uniforms=uniforms, parameter_draws=draws)
+        return run_model(config, inputs, uniforms=uniforms, parameter_draws=draws)
+
+
+def paired_replay(workspace, output, *, fixture=None):
+    """Recalculate the original 168 population estimates and limits, then check them."""
+    fixtures = fixture or output
+    inputs, config, draws, uniforms = paired_inputs(workspace, fixtures)
+    shape = uniforms.shape
+    result = run_paired(inputs, config, draws, uniforms)
     keys = ["Year", "Outcome", "RE"]
     estimates = ["mean", "LL", "UL"]
     reference = pd.read_csv(fixtures / "r_default.csv")
