@@ -1,0 +1,9 @@
+code,component,label,kind,low,high,tracks,domain
+HUQ010,HUQ,자가평가 전반 건강,categorical,1,5,strict|screen|teeth,면접
+HUQ030,HUQ,아플 때 주로 가는 의료기관 유무,categorical,1,3,screen|teeth,면접
+PAD680,PAQ,하루 좌식 시간(분),numeric,0,1440,strict|screen|teeth,면접
+OHQ870,OHQ,최근 7일 치실·치간기구 사용 일수,numeric,0,7,screen|teeth,구강 설문
+OHQ835,OHQ,스스로 잇몸병이 있다고 생각하는지,categorical,1,2,screen|teeth,구강 설문
+BMXWAIST,BMX,허리둘레(cm),numeric,0.01,500,strict|screen|teeth,신체검사
+LBDHDD,HDL,직접 측정 HDL(mg/dL),numeric,0.01,500,strict|screen|teeth,검사실
+LBXGH,GHB,당화혈색소(%),numeric,0.01,100,strict,검사실
